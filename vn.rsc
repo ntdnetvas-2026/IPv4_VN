@@ -1,6 +1,6 @@
 # IP-VN: Vietnam IPv4 address list for MikroTik RouterOS
 # Source: https://www.ipdeny.com/ipblocks/data/aggregated/vn-aggregated.zone
-# Networks: 1270
+# Networks: 1275
 #
 # Run on the router:
 #   /tool fetch url="https://raw.githubusercontent.com/ntdnetvas-2026/IPv4_VN/main/vn.rsc" mode=https dst-path=vn.rsc
@@ -17,7 +17,6 @@
 /ip firewall address-list add address=23.128.180.0/24 list=IP-VN-new
 /ip firewall address-list add address=23.129.172.0/24 list=IP-VN-new
 /ip firewall address-list add address=23.129.204.0/24 list=IP-VN-new
-/ip firewall address-list add address=23.132.36.0/24 list=IP-VN-new
 /ip firewall address-list add address=23.141.116.0/24 list=IP-VN-new
 /ip firewall address-list add address=23.145.60.0/24 list=IP-VN-new
 /ip firewall address-list add address=27.0.12.0/22 list=IP-VN-new
@@ -894,6 +893,12 @@
 /ip firewall address-list add address=138.252.206.0/23 list=IP-VN-new
 /ip firewall address-list add address=138.252.218.0/23 list=IP-VN-new
 /ip firewall address-list add address=138.252.244.0/23 list=IP-VN-new
+/ip firewall address-list add address=141.229.46.0/23 list=IP-VN-new
+/ip firewall address-list add address=141.229.74.0/23 list=IP-VN-new
+/ip firewall address-list add address=141.229.100.0/23 list=IP-VN-new
+/ip firewall address-list add address=141.229.184.0/23 list=IP-VN-new
+/ip firewall address-list add address=141.229.200.0/23 list=IP-VN-new
+/ip firewall address-list add address=141.229.216.0/23 list=IP-VN-new
 /ip firewall address-list add address=144.48.20.0/22 list=IP-VN-new
 /ip firewall address-list add address=144.48.24.0/22 list=IP-VN-new
 /ip firewall address-list add address=144.79.12.0/22 list=IP-VN-new
@@ -1284,7 +1289,7 @@
     :local listName "IP-VN"
     :local tmpName "IP-VN-new"
     :local tag "ipdeny-vn"
-    :local expected 1270
+    :local expected 1275
 
     :local total [:len [/ip firewall address-list find list=$tmpName]]
     :if ($total != $expected) do={
