@@ -1,6 +1,6 @@
 # IP-VN: Vietnam IPv4 address list for MikroTik RouterOS
 # Source: https://www.ipdeny.com/ipblocks/data/aggregated/vn-aggregated.zone
-# Networks: 1275
+# Networks: 1274
 #
 # Run on the router:
 #   /tool fetch url="https://raw.githubusercontent.com/ntdnetvas-2026/IPv4_VN/main/vn.rsc" mode=https dst-path=vn.rsc
@@ -11,6 +11,7 @@
 # listed are removed. Entries with any other comment (for example added by hand) are never touched.
 /ip firewall address-list remove [find list="IP-VN-new"]
 /ip firewall address-list add address=1.52.0.0/14 list=IP-VN-new
+/ip firewall address-list add address=2.152.112.0/20 list=IP-VN-new
 /ip firewall address-list add address=14.0.16.0/20 list=IP-VN-new
 /ip firewall address-list add address=14.160.0.0/11 list=IP-VN-new
 /ip firewall address-list add address=14.224.0.0/11 list=IP-VN-new
@@ -1014,7 +1015,6 @@
 /ip firewall address-list add address=160.30.204.0/23 list=IP-VN-new
 /ip firewall address-list add address=160.30.252.0/22 list=IP-VN-new
 /ip firewall address-list add address=160.187.0.0/22 list=IP-VN-new
-/ip firewall address-list add address=160.187.10.0/23 list=IP-VN-new
 /ip firewall address-list add address=160.187.38.0/23 list=IP-VN-new
 /ip firewall address-list add address=160.187.58.0/23 list=IP-VN-new
 /ip firewall address-list add address=160.187.74.0/23 list=IP-VN-new
@@ -1022,7 +1022,6 @@
 /ip firewall address-list add address=160.187.88.0/22 list=IP-VN-new
 /ip firewall address-list add address=160.187.94.0/24 list=IP-VN-new
 /ip firewall address-list add address=160.187.104.0/23 list=IP-VN-new
-/ip firewall address-list add address=160.187.114.0/23 list=IP-VN-new
 /ip firewall address-list add address=160.187.120.0/22 list=IP-VN-new
 /ip firewall address-list add address=160.187.146.0/23 list=IP-VN-new
 /ip firewall address-list add address=160.187.148.0/23 list=IP-VN-new
@@ -1289,7 +1288,7 @@
     :local listName "IP-VN"
     :local tmpName "IP-VN-new"
     :local tag "ipdeny-vn"
-    :local expected 1275
+    :local expected 1274
 
     :local total [:len [/ip firewall address-list find list=$tmpName]]
     :if ($total != $expected) do={
